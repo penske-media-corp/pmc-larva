@@ -1,0 +1,35 @@
+{#
+	One pattern variant in the theme's preview document. Extends the same
+	"base.html" as the existing preview (project first, then Larva), so
+	stylesheet, token, script and body markup order is unchanged. With the
+	Larva shell, the navigation and toggle stay in the markup, hidden as
+	with the existing preview's "Toggle Larva UI".
+#}
+{% extends "base.html" %}
+
+{% block stylesheets %}
+	{%- if 'base' == storybook.styles -%}
+		{{ storybook.base_stylesheets|raw }}
+	{%- else -%}
+		{{ parent() }}
+	{%- endif -%}
+	<style data-larva-storybook>.js-LarvaUiToggle-panel, .js-LarvaUiToggle-button { display: none !important; }</style>
+{% endblock %}
+
+{% block content %}
+	{% if data.error %}
+		<div class="lrv-a-wrapper" data-larva-storybook-error>
+			<h2 style="color: red;">
+				{{ data.message|raw }}
+			</h2>
+			<code>{{ data.error.message }}</code>
+			<pre>
+				{{ data.error.stack }}
+			</pre>
+		</div>
+	{% else %}
+<!-- larva-storybook:pattern:start -->
+{% include path with data %}
+<!-- larva-storybook:pattern:end -->
+	{% endif %}
+{% endblock %}

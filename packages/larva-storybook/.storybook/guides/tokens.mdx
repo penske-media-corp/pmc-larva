@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { DocsLink } from "../docs-link";
+
+<Meta title="Docs/Importing Tokens" />
+
+# Importing Tokens
+
+Token proposals let you investigate a refresh without writing to the theme. Keep theme styles enabled initially so you can see which current CSS values resist the proposal.
+
+## Import and compare
+
+1. Choose the brand and open a working example's canvas, then the **Tokens** panel. Wait for its style index to be ready.
+2. Drop or choose a JSON file, or paste JSON and select **Validate**.
+3. Review changed, unchanged, skipped and invalid entries. Unknown names are skipped; validation errors must be resolved before applying.
+4. Select **Apply proposed values**, then compare **Current tokens** and **Proposed tokens**. Inspect each token's runtime and compiled-use notes.
+5. Use the panel's reset control to remove the proposal. Theme-rule removals are separate; reset those in Theme styles too.
+
+## Supported JSON
+
+The importer accepts a flat Larva name/value object and a subset of Design Tokens Community Group JSON. Names map to the selected brand's token catalog. Flat names can use uppercase underscores, kebab case or CSS custom-property spelling. This example only applies if the selected catalog contains that token:
+
+```json
+{ "COLOR_BRAND_PRIMARY": "#0b6e4f" }
+```
+
+DTCG tokens use `$value` and optional `$type`, with nested group names joined by hyphens. References within the same file are supported; composite values are not. Tokens Studio's `value`/`type` shape and arbitrary Figma exports are not directly supported. A Figma export must be converted to a supported shape; valid JSON alone is not sufficient.
+
+## Why an accepted token might not visibly change
+
+-   The current example may not define or use that runtime token.
+-   A theme redefinition can retain its own value instead of taking the proposal.
+-   A declaration may contain a value compiled from Sass rather than a runtime `var()` reference.
+-   Other CSS, inheritance or layout may control what you are looking at.
+
+**Neither preview recompiles the theme's Sass with proposed values.** Compiled-use counts come from analysis and ship with the hosted export; they are not a count of visible changes and do not mean those compiled values were updated. Real compiled changes require a theme source change and normal build.
+
+A font-family proposal also does not install or load a new font file. Confirm the requested font is available before judging typography. Use <DocsLink page="/docs/docs-theme-styles-and-overrides--docs">selective CSS experiments</DocsLink> to investigate blockers rather than assuming every accepted token affects the page.
+
+Shared proposal URLs contain proposed values. Downloading a proposal or sharing a link does not deploy it or update Figma.

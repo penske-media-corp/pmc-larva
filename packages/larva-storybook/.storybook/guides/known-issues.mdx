@@ -1,0 +1,68 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { DocsLink } from "../docs-link";
+
+<Meta title="Docs/Fixtures and Known Issues" />
+
+# Fixtures and Known Issues
+
+A fixture is sample data supplied to a template: headlines, images, module lists and other fields. These previews use existing theme fixtures, not a live WordPress database. Problems can come from the theme, deliberate preview substitutions or the new workbench. The distinction matters when reviewing a broken example.
+
+## Inherited theme and fixture issues
+
+<div role="region" aria-label="Inherited theme and fixture issues" tabIndex={0} style={{ overflowX: "auto", margin: "16px 0" }}>
+  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14px", lineHeight: 1.6 }}>
+    <thead>
+      <tr>
+        <th scope="col" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Example or dependency</th>
+        <th scope="col" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Known behavior</th>
+        <th scope="col" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>What it means for review</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Variety article chain</th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Missing subscriber-control data and an unsupported expression in a header template block representative article previews.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>An existing data/template problem; moving the same inputs into Storybook does not repair it.</td>
+      </tr>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>SheKnows original article fixtures</th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>A missing <code>price_span</code> field prevents three original article fixtures loading. Labeled preview-patch siblings supply missing fixture data.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Use the explicit patched example to explore layout; the original result remains available.</td>
+      </tr>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>SheKnows patched article content</th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Canned content includes unrelated legacy article text; some commerce modules remain absent because of another fixture-shape problem.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Rendering successfully does not establish complete module or production-content parity.</td>
+      </tr>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Theme assets</th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Missing SheKnows frontpage async CSS and some Variety icons were observed in the inherited inputs.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>An asset error can predate Storybook; the hosted route may return 403 where a local server returns 404.</td>
+      </tr>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>WordPress/plugin dependencies</th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Theme scripts can expect globals or callbacks absent from a template preview.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Console errors do not all indicate a Storybook regression; the complete WordPress behavior is not reproduced.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+This is a documented checkpoint, not an automatically updated issue tracker. Later fixture changes need their own review; do not infer a current production defect from a preview failure alone.
+
+## Intentional preview behavior
+
+-   Remote fixture images are generally replaced by local SVG placeholders of the same inferred dimensions. Theme fixture files are unchanged. Broken nonremote image sources can remain.
+-   Stories labeled **“preview fixture patch”** make disclosed adapter-only changes, not theme-source fixes. SheKnows patched articles replace the live Spot.IM comments launcher with a visible disabled notice. Other social embeds can still contact external services.
+-   Isolated patterns get labeled inspection space outside their document. Full pages get their own real layout spacing.
+-   Unsupported brand/story combinations show an availability notice rather than borrowing another brand's output.
+
+## Prototype limitations
+
+Only Variety and SheKnows are configured here. The workbench does not run WordPress controllers, hooks or plugins. Reduced-style modes can break layout or overflow; they are not ideal token-only designs. Runtime token import cannot replace values compiled into theme CSS. External fonts and embeds can fail or change independently of a static export.
+
+When reporting an issue, include the full Storybook URL, brand, example, viewport, selected styles/proposal, screenshot and whether you can reproduce it with default controls. Distinguish a render error from an unavailable fixture or an intentional placeholder.
+
+<DocsLink page="/docs/docs-validation-and-limitations--docs">
+	Read what has been validated
+</DocsLink>

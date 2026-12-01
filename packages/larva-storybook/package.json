@@ -1,0 +1,30 @@
+{
+  "name": "@penskemediacorp/larva-storybook",
+  "version": "1.80.1",
+  "private": true,
+  "description": "Prototype Storybook for previewing a theme's Larva Twig patterns.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Penske-Media-Corp/pmc-larva.git"
+  },
+  "bin": {
+    "larva-storybook": "bin/larva-storybook.mjs",
+    "larva-storybook-export": "bin/larva-storybook-export.mjs"
+  },
+  "scripts": {
+    "storybook": "node bin/larva-storybook.mjs",
+    "export": "node bin/larva-storybook-export.mjs",
+    "compare": "node scripts/compare-with-preview.mjs",
+    "test": "echo \"Error: run tests from root\" && exit 1"
+  },
+  "dependencies": {
+    "@storybook/addon-docs": "^10.6.5",
+    "@storybook/html-vite": "^10.6.5",
+    "css-select": "^5.2.2",
+    "domhandler": "^5.0.3",
+    "htmlparser2": "^9.1.0",
+    "storybook": "^10.6.5",
+    "vite": "^7.3.7"
+  }
+}

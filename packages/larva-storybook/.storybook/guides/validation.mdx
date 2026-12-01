@@ -1,0 +1,66 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { DocsLink } from "../docs-link";
+
+<Meta title="Docs/Validation and Limitations" />
+
+# Validation and Limitations
+
+There are three separate questions: does Storybook reproduce the old preview, does it reflect the live site's styling, and can it safely guide a refresh? A pass on one does not answer the others.
+
+## Documented evidence checkpoint
+
+The following summarizes the review evidence for hosted release **2026-10-29-6f4e9582** and its preceding prototype checks. These are dated results, not an automatic certification of every future build.
+
+<div role="region" aria-label="Validation evidence checkpoint" tabIndex={0} style={{ overflowX: "auto", margin: "16px 0" }}>
+  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14px", lineHeight: 1.6 }}>
+    <thead>
+      <tr>
+        <th scope="col" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Question</th>
+        <th scope="col" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Evidence recorded</th>
+        <th scope="col" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Limit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Legacy-preview compatibility</th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Original inputs were compared per route; initial Variety comparison matched 694 of 695 variants in head, pattern markup and tail. Later adapter-only work retained recorded legacy comparison outcomes.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Compatible output can retain the old preview's errors. Two sampled pixel comparisons are not an all-pattern visual sweep.</td>
+      </tr>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Live-site styling</th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Five Variety homepage modules showed 99.3–100% agreement on selected computed properties with theme assets/shell. Additional SheKnows checks covered selected typography and geometry.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Selected properties/elements and viewports, not full pixel, page, content or WordPress parity. Live overlays and differing content limit comparisons.</td>
+      </tr>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Hosted article examples</th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Codex independently checked three patched SheKnows variants in two style modes at two widths: 12 cases rendered, with no Spot.IM/OpenWeb requests observed.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Synthetic content, placeholders and absent modules remain. Original broken stories were not globally repaired.</td>
+      </tr>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Hosted navigation</th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Codex checked 12 story/brand combinations for isolation, plus frame sizing and availability messages.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>A bounded sample, not every interactive state of every story.</td>
+      </tr>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Token and CSS controls</th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Earlier hosted checks exercised supported/rejected imports, current/proposed/reset, shared proposals and selective rules. Cursor reported successor experiment equivalence.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Runtime effects only; compiled-use analysis does not apply proposed Sass values. The successor's independent Root review focused on pages and navigation.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Exact receipts, screenshots, source revisions and the agreed stakeholder report are maintained in the shared project research and the Design Refresh vault project. This page summarizes their scope; it does not embed private local paths or imply a live link to those files.
+
+## What remains unproven
+
+-   Full live-site visual parity across representative pages, breakpoints, modules and interactive states.
+-   Production WordPress behavior, including content controllers, plugins, advertising, subscription and consent integrations.
+-   A reduced-style baseline that preserves layout while removing all unwanted brand styling.
+-   Complete coverage of proposed token changes, including compiled values and custom CSS remediation.
+-   Onboarding and acceptance of the remaining Larva brands.
+-   Readiness to retire the old preview or release a brand refresh.
+
+Use this workbench to identify token coverage and CSS exceptions, and to review bounded visual experiments. A successful preview is evidence for the selected example and conditions; it is not production approval.
+
+<DocsLink page="/docs/docs-start-here--docs">Back to Start Here</DocsLink>

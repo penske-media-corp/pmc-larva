@@ -1,0 +1,57 @@
+{#
+	Replaces "@larva/base.html" when the "theme blocks only" shell is selected.
+	Keeps the Larva shell's block order, token stylesheet and preview stubs,
+	but omits what only the Larva preview adds: the hard-coded "wf-active"
+	class, larva-ui.css/js, webfontloader.js, Larva's common.js and the
+	navigation wrapper. The base style layer links larva.css from the theme's
+	installed Larva. Themes without a configured brand link no token
+	stylesheet outside the base layer, instead of the preview's broken link.
+	Themes whose own blocks do not load these assets will render without them.
+#}
+{% set has_side_skins = query.has_side_skins %}
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>LRVA: {{brand}} | {{ source }} | {{ name }}</title>
+
+		{% block stylesheets %}
+		{% endblock %}
+
+		{% if storybook.tokens_href %}
+			<link rel="stylesheet" href="{{ storybook.tokens_href }}">
+		{% endif %}
+		{% block compat_stylesheet %}
+		{% endblock compat_stylesheet %}
+
+		{% if 'base' == storybook.styles %}
+			<link rel="stylesheet" href="{{ storybook.larva_build }}/css/larva.css">
+		{% endif %}
+
+		<script>
+			// Stub in PMC cookie object so fonts load on Larva server
+			if ( ! window.pmc ) {
+				window.pmc = {
+					cookie: {
+						get: () => {},
+						set: () => {},
+						expire: () => {},
+					}
+				};
+			}
+
+			// Stub skins object
+			{% if has_side_skins %}
+				window.pmc_dfp_skin = {};
+			{% endif %}
+
+		</script>
+	</head>
+	<body class="lrv-u-margin-a-00 {{ compat_class }}">
+		{% block content %}{% endblock %}
+
+		{% block scripts %}{% endblock %}
+	</body>
+</html>

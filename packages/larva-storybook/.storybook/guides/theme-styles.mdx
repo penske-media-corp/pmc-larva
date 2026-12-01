@@ -1,0 +1,62 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { DocsLink } from "../docs-link";
+
+<Meta title="Docs/Theme Styles and Overrides" />
+
+# Theme Styles and Overrides
+
+Begin with **Theme styles** in the toolbar and all rules enabled in the Theme styles panel. This uses the existing theme build, not a newly refreshed theme. It is the useful starting point for seeing a token proposal in the presence of current custom styling.
+
+## Investigate a rule without removing everything
+
+1. Open a working example at a fixed viewport. Import a supported proposal in the Tokens panel if you want to investigate a particular change.
+2. Open the **Theme styles** panel. It lists source groups and CSS rules matching the rendered example, where attribution is available.
+3. Disable a source group, one rule or one declaration. Observe the result and the reported computed-style and document-height changes.
+4. Use **Reset theme styles** to restore the selected rules. Reset token proposals separately in Tokens.
+
+Rule/declaration checkboxes indicate that the item is enabled; preset/group checkboxes select removals. Read their labels before toggling. Source attribution and matched selectors help locate a cause, but do not prove a rule is unnecessary. Hover, focus, responsive and script-added states may need separate checks. A measured difference can also reflect loading; the panel warns when the page was still changing.
+
+## Three kinds of removal
+
+<div role="region" aria-label="Style removal controls" tabIndex={0} style={{ overflowX: "auto", margin: "16px 0" }}>
+  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "14px", lineHeight: 1.6 }}>
+    <thead>
+      <tr>
+        <th scope="col" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Control</th>
+        <th scope="col" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>What it does</th>
+        <th scope="col" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>How to interpret it</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Toolbar: <strong>Larva base styles</strong></th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Replaces theme styles with installed Larva CSS plus a brand token set, retaining font rules/links.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Removes structural theme styling too. SheKnows does not load that standalone brand token set in production.</td>
+      </tr>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Panel: <strong>All theme rules off (shared-structure baseline)</strong></th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Disables rules classified as theme styling while retaining the panel's shared-structure selection.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>A diagnostic retained-rule baseline. Layout may still break; the classification is not a completed token migration.</td>
+      </tr>
+      <tr>
+        <th scope="row" style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Panel: source group, rule or declaration</th>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>Disables selected CSS within the existing document.</td>
+        <td style={{ textAlign: "left", verticalAlign: "top", padding: "12px", border: "1px solid #d9dfe5" }}>A narrower way to investigate an override while keeping surrounding styling.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+In all cases, markup, fixture classes, inline styles, scripts and the selected document context still matter. A broken reduced-style view is not proof that tokens themselves are broken.
+
+## What an experiment can tell us
+
+If a proposed token works after one override is disabled, that rule is a candidate for investigation. Before removing it from the theme, compare the current appearance, other affected patterns, breakpoints and interactive states. If preserving behavior requires custom CSS, updating that CSS with the tokens is an acceptable refresh path. No switch here changes source files.
+
+## Engineering diagnostics
+
+Locally, **Theme build** assets and **Theme blocks only** shell are the defaults. The **Reproduce existing preview** preset selects the old asset mapping, Larva preview shell and original fixture image URLs. That is for legacy comparison; it can reintroduce old preview behavior, including different font selection and asset mapping. The hosted export fixes these options at export time.
+
+<DocsLink page="/docs/docs-importing-tokens--docs">
+	Continue to Importing Tokens
+</DocsLink>

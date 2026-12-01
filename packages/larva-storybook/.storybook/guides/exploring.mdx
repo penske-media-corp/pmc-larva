@@ -1,0 +1,35 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { DocsLink } from "../docs-link";
+
+<Meta title="Docs/Exploring This Storybook" />
+
+# Exploring This Storybook
+
+## Choose a brand and example
+
+**Brand** selects the theme context for Variety or SheKnows. A story appears once in the sidebar, with the selected brand's fixture behind it. If that brand has no matching fixture, an availability message appears instead of another brand's example. A brand's presence here does not establish which code revision is running in production.
+
+-   **Pages** contains page compositions such as Homepage, Article and Section. Other page fixtures are under More pages.
+-   **Site chrome**, **Editorial**, **Engagement** and **Foundations** organize selected theme patterns by purpose.
+-   **Catalog** contains the remaining theme patterns by type.
+-   **Diagnostics** contains shared Larva patterns and test fixtures for engineering investigation.
+
+The Docs entry beside a pattern describes its template and fixture source. A standalone component may not have the container, neighboring modules or content of a real page. Prefer a working page composition when judging page-level spacing.
+
+## Set the viewport
+
+The viewport control resizes the preview frame. Presets include mobile 375px and Larva breakpoints at 768, 1000, 1260 and 1400px. Keep the viewport consistent when comparing a change. Storybook's outer sidebar reduces available space until you select an explicit viewport or open the canvas separately.
+
+Isolated components have labeled **inspection space outside their document** so their edges are visible. This is not added production padding. With a viewport selected, that space is above and below the frame. Full-page examples keep their own spacing. Local Diagnostics offers an option to remove inspection space.
+
+## Open the experiment panels
+
+Select an example's canvas, then open **Tokens**, **Theme styles** or **Diagnostics** in the addon panel. If the panel is hidden, show Storybook's addons panel. The toolbar's Styles menu and the Theme styles addon panel perform different experiments; see <DocsLink page="/docs/docs-theme-styles-and-overrides--docs">Theme Styles and Overrides</DocsLink>.
+
+Meaningful experiment state is carried in the manager URL. Use the full Storybook URL when sharing a comparison, and state the brand, example, viewport and which changes you selected. Shared links can include token proposal values; avoid putting confidential proposals in links you distribute broadly.
+
+## Local versus hosted
+
+The hosted demo uses pre-rendered documents. It supports the main token and style experiments, but cannot run local render-server diagnostics such as alternate document shells or asset mappings. Its Diagnostics panel explains that limit. An exported release is a dated snapshot; rebuilding local files does not update an existing hosted URL.
+
+<DocsLink page="/docs/docs-start-here--docs">Back to Start Here</DocsLink>

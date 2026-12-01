@@ -4,6 +4,7 @@ public
 vendor
 backstop_data
 jest-setup.js
+packages/larva-storybook/generated
 
 a-space-children.browser-test.js
 browser-test-setup.js

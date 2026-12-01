@@ -1,0 +1,40 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { DocsLink } from "./docs-link";
+
+<Meta title="Docs/Start Here" />
+
+# Start Here
+
+This Storybook is a preview workbench for exploring a cosmetic refresh of PMC's editorial brands, starting with SheKnows. It brings existing Larva templates, sample content and brand styles into one place so designers and engineers can inspect what changes when tokens or CSS rules change.
+
+**This is a prototype, with known inherited theme issues.** A broken example does not automatically mean Storybook broke it. The sections below explain what you can use, what the controls mean and where the evidence stops.
+
+## Explore a brand
+
+Choose **Brand** in the toolbar, then a page or component in the sidebar. Switching brands changes the templates, fixtures, installed Larva context, built assets and fonts together. Some examples exist for only one brand; those show an availability message for the other.
+
+Start with the <DocsLink page="/story/pages-homepage--prototype" brand="sheknows">SheKnows homepage</DocsLink> or the <DocsLink page="/story/pages-section--prototype" brand="variety">Variety section</DocsLink>. These links select their named brand. <DocsLink page="/docs/docs-exploring-this-storybook--docs">Read the exploration guide</DocsLink> for navigation, viewport and inspection-space controls.
+
+## Preview a refresh with current styles applied
+
+Keep **Theme styles** selected first. In the **Tokens** panel, import supported JSON and compare current and proposed values. The **Theme styles** panel lets you disable selected CSS groups, rules or declarations to investigate why a token change has little effect—or what would break if an override were removed.
+
+Changing a token does not necessarily change everything using that color or font. Some values are compiled into CSS; some theme rules retain their own values. **Neither the local preview nor the hosted demo rebuilds Sass with proposed token values.** Those changes need theme source changes and its normal build. See <DocsLink page="/docs/docs-importing-tokens--docs">Importing Tokens</DocsLink> and <DocsLink page="/docs/docs-theme-styles-and-overrides--docs">Theme Styles and Overrides</DocsLink>.
+
+The goal is to make those exceptions visible. Some styles may be replaced by tokens while preserving appearance; others may need manual CSS updates alongside the refresh. This workbench helps investigate the distinction. It does not automate that remediation.
+
+## Understand the examples and their limitations
+
+-   **These are template previews, not running WordPress pages.** They use fixture data: canned headlines, text and module arrangements. PHP controllers, production content, plugins and WordPress hooks are absent.
+-   **Images generally use labeled placeholders.** They preserve fixture dimensions, not actual photography. Missing assets and external font or social services can still affect an example.
+-   **Some fixtures already fail in the old preview.** Variety article examples have inherited data/template problems. SheKnows article examples include explicitly labeled preview-only fixture patches; the original examples retain their own results. Patched examples disable live comments and disclose the change.
+-   **Reduced styles are diagnostic.** “Larva base styles” and the “shared-structure baseline” are different experiments. Both can remove layout or other required rules. Neither is a verified token-only production theme.
+-   **Changes here stay in the preview.** Importing tokens or disabling rules does not write to theme source or deploy a refreshed brand site. Shared experiment links can contain proposed values in their URL.
+
+See <DocsLink page="/docs/docs-fixtures-and-known-issues--docs">Fixtures and Known Issues</DocsLink> for the distinction between inherited defects, intentional preview behavior and prototype limitations.
+
+## What has been checked
+
+Checks cover compatibility with the legacy preview, selected comparisons with live sites, brand isolation, hosted rendering and token/style controls. These answer different questions: matching an old preview can also preserve its bugs; matching selected live styles is not full visual parity.
+
+**Complete production parity, all-brand support and readiness to retire the old preview remain open.** Read <DocsLink page="/docs/docs-validation-and-limitations--docs">Validation and Limitations</DocsLink> for the scope of the evidence and what a review here can establish.
