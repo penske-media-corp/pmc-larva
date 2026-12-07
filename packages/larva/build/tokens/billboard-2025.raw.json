@@ -274,10 +274,10 @@
       "name": "BORDER_COLOR_GREY"
     },
     "BORDER_COLOR_BRAND_PRIMARY_LIGHT": {
-      "value": "rgb(0, 255, 154)",
+      "value": "rgb(255, 247, 225)",
       "type": "color",
       "category": "hr-color",
-      "originalValue": "#00FF9A",
+      "originalValue": "#FFF7E1",
       "name": "BORDER_COLOR_BRAND_PRIMARY_LIGHT"
     },
     "BORDER_COLOR_WHITE": {
@@ -288,17 +288,17 @@
       "name": "BORDER_COLOR_WHITE"
     },
     "BORDER_COLOR_BRAND_PRIMARY_DARK": {
-      "value": "rgb(0, 255, 154)",
+      "value": "rgb(255, 247, 225)",
       "type": "color",
       "category": "hr-color",
-      "originalValue": "#00FF9A",
+      "originalValue": "#FFF7E1",
       "name": "BORDER_COLOR_BRAND_PRIMARY_DARK"
     },
     "BORDER_COLOR_BRAND_PRIMARY": {
-      "value": "rgb(0, 255, 154)",
+      "value": "rgb(255, 247, 225)",
       "type": "color",
       "category": "hr-color",
-      "originalValue": "#00FF9A",
+      "originalValue": "#FFF7E1",
       "name": "BORDER_COLOR_BRAND_PRIMARY"
     },
     "BACKGROUND_COLOR_GREY_LIGHT": {
@@ -366,17 +366,17 @@
       "name": "BACKGROUND_COLOR_BLACK"
     },
     "BACKGROUND_COLOR_BRAND_PRIMARY_LIGHT": {
-      "value": "rgb(0, 255, 154)",
+      "value": "rgb(255, 247, 225)",
       "type": "color",
       "category": "background-color",
-      "originalValue": "#00FF9A",
+      "originalValue": "#FFF7E1",
       "name": "BACKGROUND_COLOR_BRAND_PRIMARY_LIGHT"
     },
     "BACKGROUND_COLOR_BRAND_PRIMARY_DARK": {
-      "value": "rgb(0, 255, 154)",
+      "value": "rgb(255, 247, 225)",
       "type": "color",
       "category": "background-color",
-      "originalValue": "#00FF9A",
+      "originalValue": "#FFF7E1",
       "name": "BACKGROUND_COLOR_BRAND_PRIMARY_DARK"
     },
     "BACKGROUND_COLOR_WHITE": {
@@ -387,10 +387,10 @@
       "name": "BACKGROUND_COLOR_WHITE"
     },
     "BACKGROUND_COLOR_BRAND_PRIMARY": {
-      "value": "rgb(0, 255, 154)",
+      "value": "rgb(255, 247, 225)",
       "type": "color",
       "category": "background-color",
-      "originalValue": "#00FF9A",
+      "originalValue": "#FFF7E1",
       "name": "BACKGROUND_COLOR_BRAND_PRIMARY"
     },
     "BACKGROUND_COLOR_GREY_DARKEST": {
@@ -415,17 +415,17 @@
       "name": "COLOR_BLACK"
     },
     "COLOR_BRAND_PRIMARY_LIGHT": {
-      "value": "rgb(0, 255, 154)",
+      "value": "rgb(255, 247, 225)",
       "type": "color",
       "category": "text-color",
-      "originalValue": "#00FF9A",
+      "originalValue": "#FFF7E1",
       "name": "COLOR_BRAND_PRIMARY_LIGHT"
     },
     "COLOR_BRAND_PRIMARY_DARK": {
-      "value": "rgb(0, 255, 154)",
+      "value": "rgb(255, 247, 225)",
       "type": "color",
       "category": "text-color",
-      "originalValue": "#00FF9A",
+      "originalValue": "#FFF7E1",
       "name": "COLOR_BRAND_PRIMARY_DARK"
     },
     "COLOR_WHITE": {
@@ -436,10 +436,10 @@
       "name": "COLOR_WHITE"
     },
     "COLOR_BRAND_PRIMARY": {
-      "value": "rgb(0, 255, 154)",
+      "value": "rgb(255, 247, 225)",
       "type": "color",
       "category": "text-color",
-      "originalValue": "#00FF9A",
+      "originalValue": "#FFF7E1",
       "name": "COLOR_BRAND_PRIMARY"
     },
     "COLOR_GREY_LIGHT": {
