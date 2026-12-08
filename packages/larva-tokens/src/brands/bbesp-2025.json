@@ -4,47 +4,47 @@
 	],
 	"props": {
 		"BACKGROUND_COLOR_BRAND_PRIMARY_LIGHT": {
-			"value": "#00FFDE",
+			"value": "#FF456B",
 			"type": "color",
 			"category": "background-color"
 		},
 		"BORDER_COLOR_BRAND_PRIMARY_LIGHT": {
-			"value": "#00FFDE",
+			"value": "#FF456B",
 			"type": "color",
 			"category": "hr-color"
 		},
 		"COLOR_BRAND_PRIMARY_LIGHT": {
-			"value": "#00FFDE",
+			"value": "#FF456B",
 			"type": "color",
 			"category": "text-color"
 		},
 		"BACKGROUND_COLOR_BRAND_PRIMARY": {
-			"value": "#00FFDE",
+			"value": "#FF456B",
 			"type": "color",
 			"category": "background-color"
 		},
 		"BORDER_COLOR_BRAND_PRIMARY": {
-			"value": "#00FFDE",
+			"value": "#FF456B",
 			"type": "color",
 			"category": "hr-color"
 		},
 		"COLOR_BRAND_PRIMARY": {
-			"value": "#00FFDE",
+			"value": "#FF456B",
 			"type": "color",
 			"category": "text-color"
 		},
 		"BACKGROUND_COLOR_BRAND_PRIMARY_DARK": {
-			"value": "#00FFDE",
+			"value": "#FF456B",
 			"type": "color",
 			"category": "background-color"
 		},
 		"BORDER_COLOR_BRAND_PRIMARY_DARK": {
-			"value": "#00FFDE",
+			"value": "#FF456B",
 			"type": "color",
 			"category": "hr-color"
 		},
 		"COLOR_BRAND_PRIMARY_DARK": {
-			"value": "#00FFDE",
+			"value": "#FF456B",
 			"type": "color",
 			"category": "text-color"
 		},

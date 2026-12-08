@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unpublished Changes
+* larva-tokens - Update Billboard Español 2025 brand primary color (`color`, `background-color`, `border-color` and their `-light`/`-dark` variants) from `#00FFDE` to `#FF456B`.
+* larva-tokens - Update Billboard 2025 and Billboard Pro 2025 brand primary color (`color`, `background-color`, `border-color` and their `-light`/`-dark` variants) from `#00FF9A` to `#FFF7E1`.
 * monorepo - Update 11 vulnerable dependencies in the root `package-lock.json` to patched versions within their existing ranges.
 * monorepo - Remove the unused per-package `package-lock.json` files and gitignore them; npm workspaces install from the root lockfile only.
 
